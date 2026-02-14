@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Blossom for Dharun</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="petal-container" id="petalContainer"></div>
+
+        <main class="container">
+            <section id="hero" class="glass-card active">
+                <div class="love-timer" id="loveTimer">
+                    <span>Together for</span>
+                    <div id="countdown">Loading moments...</div>
+                </div>
+                <h1 class="title">Happy Valentine's Day, <span>Lala</span></h1>
+                <p class="subtitle">Every flower in this bouquet represents a reason why I love you. Help them bloom!
+                </p>
+                <div class="bouquet-area" id="bouquetArea">
+                    <div class="vase"></div>
+                    <!-- 3D Envelope -->
+                    <div id="envelopeWrapper" class="envelope-wrapper hidden">
+                        <div class="envelope">
+                            <div class="flap"></div>
+                            <div class="body"></div>
+                            <div class="letter">✨</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="instruction">Tap the screen to grow your bouquet (0/20)</p>
+            </section>
+
+            <section id="reveal" class="glass-card hidden">
+                <div class="bloom-overlay" id="bloomOverlay"></div>
+
+                <div id="loveLetterReveal" class="love-letter-reveal hidden">
+                    <div class="letter-paper">
+                        <h2 class="letter-title">My Dearest Lala</h2>
+                        <div class="letter-content">
+                            <p>Every blossom in this bouquet represents a reason why you are special to me.</p>
+                            <p>You are my sunshine, my strength, and my greatest adventure.</p>
+                            <p>May our love continue to bloom forever.</p>
+                        </div>
+                        <p class="letter-footer">Happy Valentine's Day! ❤️</p>
+                    </div>
+                </div>
+
+                <div id="imageReveal" class="image-reveal-container hidden">
+                    <img id="secretImage" src="WhatsApp Image 2026-02-14 at 8.58.16 AM.jpeg" alt="Our Special Memory">
+                </div>
+                <button class="primary-btn" onclick="location.reload()">Re-live the Magic ✨</button>
+            </section>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>

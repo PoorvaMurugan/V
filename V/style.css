@@ -1,0 +1,452 @@
+:root {
+    --primary: #ff85a1;
+    /* Soft Pink */
+    --primary-light: #ffb6c1;
+    /* Light Pink */
+    --accent: #ff4d6d;
+    /* Deeper Rose */
+    --gold: #d4af37;
+    --white: #fffafa;
+    --bg-gradient: linear-gradient(135deg, #fff0f5, #ffe4e1);
+    --glass: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --font-main: 'Outfit', sans-serif;
+    --font-cursive: 'Dancing Script', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    color: #5d2a42;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+    position: relative;
+    perspective: 1500px;
+    /* Added perspective for 3D effects */
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(255, 133, 161, 0.25);
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    /* Enable 3D children */
+    will-change: transform;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.glass-card.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.love-timer {
+    margin-bottom: 20px;
+}
+
+.love-timer span {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+#countdown {
+    font-family: var(--font-cursive);
+    font-size: 1.5rem;
+    color: #5d2a42;
+}
+
+.title {
+    font-family: var(--font-cursive);
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.title span {
+    color: var(--accent);
+    display: inline-block;
+    transform: translateZ(50px);
+    /* 3D layer effect */
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #7d4a62;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Bouquet Area */
+.bouquet-area {
+    position: relative;
+    height: 300px;
+    /* Increased height */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    /* Ensure full width for spread */
+}
+
+.vase {
+    width: 90px;
+    /* Wider vase */
+    height: 120px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.3));
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 5px 5px 40px 40px;
+    position: relative;
+    z-index: 5;
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.6),
+        0 8px 25px rgba(255, 133, 161, 0.15);
+}
+
+.vase::after {
+    content: '';
+    position: absolute;
+    top: 8%;
+    left: 12%;
+    width: 15%;
+    height: 35%;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(3px);
+}
+
+.flower-container {
+    position: absolute;
+    bottom: 90px;
+    transform-origin: bottom center;
+    z-index: 4;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+.stem {
+    width: 3px;
+    height: 100px;
+    background: linear-gradient(to top, #2d4a31, #4a754b);
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+}
+
+.flower-svg {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    bottom: 0;
+    /* Will be set via JS to stem height */
+    left: 50%;
+    transform: translate(-50%, 50%);
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes sway {
+    0% {
+        transform: rotate(-3deg);
+    }
+
+    100% {
+        transform: rotate(3deg);
+    }
+}
+
+.instruction {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+/* Reveal Styles */
+.image-reveal-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 5px solid white;
+}
+
+#secretImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bloom-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-light);
+    z-index: 2;
+    transition: opacity 1s ease;
+    pointer-events: none;
+    /* Prevent blocking clicks */
+}
+
+.reveal-title {
+    font-family: var(--font-cursive);
+    font-size: 2.2rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+}
+
+/* 3D Hearts */
+.heart-3d {
+    position: absolute;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 0;
+    transform-style: preserve-3d;
+}
+
+.heart-3d::before {
+    content: '❤️';
+    display: block;
+    animation: rotate3D 5s linear infinite;
+}
+
+@keyframes rotate3D {
+    0% {
+        transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg) rotateX(360deg);
+    }
+}
+
+.petal {
+    position: absolute;
+    background: #ffb6c1;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.7;
+    pointer-events: none;
+    filter: blur(1px);
+    /* Slight blur for depth */
+}
+
+/* Whispering Flowers */
+.whisper-text {
+    position: absolute;
+    color: var(--accent);
+    font-family: var(--font-cursive);
+    font-size: 1.2rem;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+    text-shadow: 0 0 10px white;
+    font-weight: bold;
+}
+
+/* Enchanted Cursor Sparkles */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px #fff, 0 0 20px var(--primary-light);
+}
+
+/* 3D Envelope Reveal */
+.envelope-wrapper {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    perspective: 1000px;
+    z-index: 10;
+}
+
+.envelope {
+    width: 80px;
+    height: 50px;
+    background: #fff;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 30px solid #f8bbd0;
+    transform-origin: top;
+    transition: transform 0.5s;
+    z-index: 3;
+}
+
+.envelope .body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #fce4ec;
+    z-index: 2;
+}
+
+.envelope .letter {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 60px;
+    height: 40px;
+    background: #fffafa;
+    border: 1px solid #eee;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    z-index: 1;
+    transition: transform 0.5s;
+}
+
+/* Love Letter Open State */
+.love-letter-reveal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 100;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 100px rgba(255, 133, 161, 0.1);
+    pointer-events: none;
+    /* Default to none, enable when letter paper shows up if needed, or just let it pass through */
+}
+
+.letter-paper {
+    background: #fffafa;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(50px);
+    opacity: 0;
+    max-width: 90%;
+    pointer-events: auto;
+    /* Allow reading interaction if any */
+}
+
+.letter-title {
+    font-family: var(--font-cursive);
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #4a2c3a;
+}
+
+.letter-footer {
+    font-family: var(--font-cursive);
+    font-size: 1.4rem;
+    color: var(--accent);
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .glass-card {
+        padding: 20px;
+    }
+}
